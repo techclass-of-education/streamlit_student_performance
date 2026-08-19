@@ -14,14 +14,14 @@ FILENAME = "students.csv"
 # 2. Helper Functions
 def load_data():
     """Load student data from CSV file or return an empty DataFrame."""
-    if os.path.exists(FILENAME):
-        return pd.read_csv(FILENAME)
+    if os.path.exists("students.csv"):
+        return pd.read_csv("students.csv")
     else:
         return pd.DataFrame(columns=["Roll", "Name", "Math", "Science", "English", "Total", "Percentage", "Grade"])
 
 def save_data(df):
     """Save DataFrame to CSV file."""
-    df.to_csv(FILENAME, index=False)
+    df.to_csv("students.csv", index=False)
 
 def calculate_grade(percentage):
     """Calculate Grade based on percentage."""
